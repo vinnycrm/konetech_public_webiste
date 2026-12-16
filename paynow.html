@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Pay Now</title>
+    <script src="https://mercury.phonepe.com/web/bundle/checkout.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+<button id="payNow">PayNow</button>
+
+<body>
+    <script>
+        $(document).ready(function () {
+            console.log("ready!");
+            $("#payNow").click(function() {
+                payNow();
+            });
+            return;
+        });
+        function payNow(response) {
+            window.PhonePeCheckout.transact({ tokenUrl: response, callback, type: "IFRAME" });
+
+        }
+        function callback(response) {
+            if (response === 'USER_CANCEL') {
+                /* Add merchant's logic if they have any custom thing to trigger on UI after the transaction is cancelled by the user*/
+                return;
+            } else if (response === 'CONCLUDED') {
+                /* Add merchant's logic if they have any custom thing to trigger on UI after the transaction is in terminal state*/
+                window.location.href = "https://webhook.site/#!/view/e40baea5-74ab-4efc-a0b5-4c2702245d55"
+                return;
+            }
+        }
+
+
+    </script>
+</body>
+
+</html>
